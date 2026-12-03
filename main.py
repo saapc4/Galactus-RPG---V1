@@ -66,7 +66,7 @@ def batalha(monstro_batalha):
                 vida_monstro -= ((ataque["dano"] * personagem["Dano"]) * mult_dano_jogador)
                 print(f'Causou {((ataque["dano"] * personagem["Dano"]) * mult_dano_jogador):.2f} de dano!')
             mana_personagem -= ataque["mana"]
-            sleep(0.3)
+            sleep(1)
         elif acao == "2":
             print(f'Tentando fugir...')
             fugiu = random.randint(0, 100) 
@@ -75,7 +75,7 @@ def batalha(monstro_batalha):
                 sleep(2)
                 break
             print('FALHOU!')
-            sleep(0.2)
+            sleep(1)
         elif acao == "3":
             if curas_disponiveis > 0:
                 vida_personagem = min(vida_personagem + personagem["Vida_maxima"] * 0.2, personagem["Vida_maxima"])
@@ -91,10 +91,10 @@ def batalha(monstro_batalha):
             sleep(3)
             break
         print(f'{monstro_batalha["nome"]} vai te atacar!')
-        sleep(0.1)
+        sleep(1.3)
         vida_personagem -= (monstro_batalha["dano_multiplicado"] * mult_dano_monstro)
         print(f'Causou {(monstro_batalha["dano_multiplicado"] * mult_dano_monstro):.2f} de dano!')
-        sleep(1)
+        sleep(2)
         if vida_personagem <= 0:
             print('Você morreu!')
             luta.append('Morreu')
@@ -115,20 +115,18 @@ classes = {
     "Espadachim":{"multiplicador_de_vida": 1.0, "multiplicador_de_mana": 0.7, "multiplicador_de_dano": 1.5, "multiplicador_de_dano_magico": 0.5}
 }
 ataques = {
-    "Corte":{"dano":30, "mana": 0},
-    "Raio":{"dano": 40, "mana":30}
+    "Corte":{"dano":20, "mana": 0},
+    "Raio":{"dano": 30, "mana":30}
 }
 monstros = {
-    'Slime':{"nome": 'Slime', "vida":(25, 40), "dano":(8, 20), "xp":(30, 60)},
-    'Lobo':{"nome": 'Lobo', "vida":(50, 70), "dano":(18, 30), "xp":(80, 110)},
-    'Traunt':{"nome": 'Traunt', "vida":(80, 100), "dano":(35, 60), "xp":(130, 170)},
+    'Slime':{"nome": 'Slime', "vida":(40, 60), "dano":(8, 20), "xp":(30, 60)},
+    'Lobo':{"nome": 'Lobo', "vida":(70, 100), "dano":(18, 30), "xp":(80, 110)},
+    'Traunt':{"nome": 'Traunt', "vida":(100, 130), "dano":(35, 60), "xp":(130, 170)},
+    "Cobra Loka": {"nome": "A Cobra Loka", "vida":(200, 350), "dano":(50, 70), "xp":(250, 350)}
 }
 bosses = {
-    "Dragão Sábio": {"nome": "O Grande Dragão Sábio", "vida":(450, 550),"dano":(50, 70),"xp":(450, 550)},
-    "Cobra Loka": {"nome": "A Cobra Loka", "vida":()}
-
+    "Dragão Sábio": {"nome": "O Grande Dragão Sábio", "vida":(600, 750),"dano":(70, 100),"xp":(450, 550)}
 }
-
 
 
 zerou = 0
@@ -184,16 +182,19 @@ while True:
     if evento == "1":
         batalhas = 1
         while True:
-            monstrosss = ["Slime", "Traunt", "Lobo"]
-            monstro_sorteado = random.choice(monstrosss)
-            print(f'Você vai para a floresta e encontra um {monstro_sorteado}!')
-            sleep(1)
+            if random.randint(1, 100) > 10:
+                monstrosss = ["Slime", "Traunt", "Lobo"]
+                monstro_sorteado = random.choice(monstrosss)
+            else:
+                monstro_sorteado = "Cobra Loka"
+            print(f'Você vai para a floresta e encontra um {monstro_sorteado}!' if monstro_sorteado in monstrosss else f'Você vai para a floresta e encontra um {monstro_sorteado}! QUE AZAR!!!!')
+            sleep(2.3)
             os.system("clear")
             batalha(monstros[monstro_sorteado])
             if personagem["Vida"] <= 0:
                 print('Você misteriosamente acorda em sua cama...')
                 personagem["Vida"] += (personagem["Vida"] * -1) + 10
-                sleep(1.3)
+                sleep(2.5)
                 break
             if luta[0] == 'Fugiu':
                 print('Você foge para sua casa...')
@@ -209,8 +210,8 @@ while True:
                     print('Sua vida e mana foram restauradas!')
                     if personagem["Level"] >= 5 and "Investida" not in ataques:
                         print('Você upou para o level 5!!! Ataques desbloqueados: Investida, Tornado')
-                        ataques["Investida"] = {"dano": 55,"mana": 10}
-                        ataques["Tornado"] = {"dano": 75,"mana": 30}
+                        ataques["Investida"] = {"dano": 45,"mana": 10}
+                        ataques["Tornado"] = {"dano": 55,"mana": 30}
             if batalhas == 3:
                 print('Você se sente cansado e decide ir embora...')
                 sleep(2)
