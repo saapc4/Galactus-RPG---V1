@@ -15,7 +15,7 @@ def uparlevel(pessoa):
     pessoa["Vida_maxima"] *= 1.1
     pessoa["Vida"] = pessoa["Vida_maxima"]
     pessoa["Mana_maxima"] *= 1.1
-    pessoa["Mana"] = pessoa["Mana_maxima"] 
+    pessoa["Mana"] = pessoa["Mana_maxima"]
     pessoa["Level"] += 1
     pessoa["Xp"] -= pessoa["Xp_maximo"]
     pessoa["Xp_maximo"] += 50
@@ -33,8 +33,8 @@ def batalha(monstro_batalha):
     vida_monstro = monstro_batalha["vida_multiplicada"]
     vida_maxima_monstro = vida_monstro
     vida_personagem = personagem["Vida"]
-    vida_maxima_personagem = personagem["Vida"]
-    mana_maxima_personagem = personagem["Mana"]
+    vida_maxima_personagem = personagem["Vida_maxima"]
+    mana_maxima_personagem = personagem["Mana_maxima"]
     mana_personagem = personagem["Mana"]
     curas_disponiveis = 3
     while True:
@@ -69,7 +69,7 @@ def batalha(monstro_batalha):
             sleep(1)
         elif acao == "2":
             print(f'Tentando fugir...')
-            fugiu = random.randint(0, 100) 
+            fugiu = random.randint(0, 100)
             if fugiu <= 60:
                 luta.append('Fugiu')
                 sleep(2)
@@ -172,7 +172,7 @@ while True:
     print(f'Daqui a {dias_restantes} dias você terá que lutar contra o "Grande Dragão Sábio"!\n')
     print('Opções: ')
     print('1- Caçar e upar seu level\n2- Nada (passa um dia)\n3- Descansar (passa um dia descansando para recuperar a vida e mana)')
-    
+
     while True:
         evento = input('O que deseja fazer? ')
         if evento in ('1', '2', '3'):
@@ -215,7 +215,7 @@ while True:
             if batalhas == 3:
                 print('Você se sente cansado e decide ir embora...')
                 sleep(2)
-                break        
+                break
             while True:
                 cont = str(input('Quer continuar caçando?'))
                 if cont in ('S', 's'):
