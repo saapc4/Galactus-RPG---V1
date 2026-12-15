@@ -49,14 +49,14 @@ def batalha(monstro_batalha):
 
         if acao == "1":
             while True:
-                print(f'Ataques disponíveis: ')
+                print('Ataques disponíveis: ')
                 for i in ataques.keys():
                     print(f'{i}')
                 atk = str(input('Ataque escolhido: ')).capitalize()
                 if atk in ataques.keys():
                     ataque = ataques[atk].copy()
                     if ataque["mana"] > mana_personagem:
-                        print(f'Mana insuficiente para usar este ataque!')
+                        print('Mana insuficiente para usar este ataque!')
                     else:
                         break
             if atk == "Raio" or atk == "Tornado":
@@ -68,7 +68,7 @@ def batalha(monstro_batalha):
             mana_personagem -= ataque["mana"]
             sleep(1)
         elif acao == "2":
-            print(f'Tentando fugir...')
+            print('Tentando fugir...')
             fugiu = random.randint(0, 100)
             if fugiu <= 60:
                 luta.append('Fugiu')
@@ -80,10 +80,10 @@ def batalha(monstro_batalha):
             if curas_disponiveis > 0:
                 vida_personagem = min(vida_personagem + personagem["Vida_maxima"] * 0.2, personagem["Vida_maxima"])
                 mana_personagem = min(mana_personagem + 20, personagem["Mana_maxima"])
-                print(f'Curando a vida e restaurando mana...')
+                print('Curando a vida e restaurando mana...')
                 curas_disponiveis -= 1
             else:
-                print(f'Você não tem mais curas disponíveis! Gastou o turno!')
+                print('Você não tem mais curas disponíveis! Gastou o turno!')
             sleep(2)
         if vida_monstro <= 0:
             print(f'Você matou {monstro_batalha["nome"]}')
@@ -133,7 +133,7 @@ zerou = 0
 print('Bem vindo ao Galactus RPG')
 nome = str(input('Qual seu nome? '))
 print(f'Olá {nome}')
-print(f'Crie seu personagem: ')
+print('Crie seu personagem: ')
 
 raca = escolher(("Humano", "Elfo", "Dracônico"), ("Escolha sua raça: (Humano, Elfo ou Dracônico)\n"))
 classe = escolher(("Tank", "Mago", "Espadachim"), ("Escolha sua classe: (Tank, Mago ou Espadachim)\n"))
@@ -155,7 +155,7 @@ personagem = {
 }
 
 
-print(f'\nSeus ataques iniciais são: ')
+print('\nSeus ataques iniciais são: ')
 for i, c in ataques.items():
     print(f'{i}, {c}')
 print('\n')
@@ -177,13 +177,13 @@ while True:
         evento = input('O que deseja fazer? ')
         if evento in ('1', '2', '3'):
             break
-        print(f'Escolha uma opção!')
+        print('Escolha uma opção!')
 
     if evento == "1":
         batalhas = 1
         while True:
+            monstrosss = ["Slime", "Traunt", "Lobo"]
             if random.randint(1, 100) > 10:
-                monstrosss = ["Slime", "Traunt", "Lobo"]
                 monstro_sorteado = random.choice(monstrosss)
             else:
                 monstro_sorteado = "Cobra Loka"
